@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mubarak Ali Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A dark glassmorphism portfolio for a software developer focused on backend and web work. Visitors browse skills, projects including a Book Library API, education and contact details, with morphing colour blobs behind a frosted card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fahkwang:wght@500;600;700&display=swap">
+<style>
+/* Dark glass, single look: split hero, blobs behind a frosted card */
+:root{--bg:#0d0628;--fg:#eeedf2;--mute:#b9b4d0;--violet:#5c31ff;--pink:#f88cd4;--lime:#def141;--line:rgba(255,255,255,.13);--glass:rgba(255,255,255,.08);
+--display:"Fahkwang","Trebuchet MS",sans-serif;--body:"DM Sans",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:hidden}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:2rem}
+section{padding-block:4.5rem;scroll-margin-top:4rem}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(13,6,40,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap;padding-block:.7rem}
+.logo{font:700 1.3rem var(--display)}.logo i{color:var(--pink);font-style:normal}
+nav{position:relative;display:flex;flex-wrap:wrap;gap:0 1.4rem}
+nav a{padding:.35rem 0;font-weight:500}
+#ink{position:absolute;bottom:0;left:0;height:3px;width:0;border-radius:9px;transition:.45s cubic-bezier(.2,.8,.2,1)}
+
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding-block:3rem 4rem}
+.hero>*{min-width:0}
+h1{font-size:clamp(2.4rem,6.2vw,4.6rem);text-transform:uppercase}
+h1 .w{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .w>span{display:block;animation:rise 1.2s cubic-bezier(.16,1,.3,1) backwards}
+h1 .w:nth-child(2)>span{animation-delay:.12s}h1 .w:nth-child(3)>span{animation-delay:.24s;color:var(--lime)}
+@keyframes rise{from{transform:translateY(110%)}}
+.hero p{color:var(--mute);max-width:46ch;font-size:1.1rem}
+.name{font-weight:700;color:var(--fg)}
+.actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.9rem;padding:.4rem .4rem .4rem 1.4rem;border-radius:99px;background:var(--fg);color:var(--bg);font:700 1rem var(--body);border:0;cursor:pointer}
+.btn b{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--violet);color:#fff;transition:transform .3s}
+.btn:hover b{transform:rotate(45deg)}
+.btn.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--line);padding:.8rem 1.4rem}
+
+.stage{position:relative;height:min(560px,110vw);border-radius:28px;overflow:hidden;background:#140b3d;isolation:isolate}
+.blob{position:absolute;filter:blur(14px);border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:morph 9s ease-in-out infinite alternate}
+.b1{width:72%;height:62%;left:-12%;top:-6%;background:radial-gradient(circle at 35% 35%,#9d7bff,var(--violet) 70%)}
+.b2{width:64%;height:56%;right:-14%;bottom:-8%;background:radial-gradient(circle at 40% 30%,#ffc2ea,var(--pink) 65%);animation-duration:11s;animation-delay:-4s}
+.b3{width:42%;height:36%;right:4%;top:6%;background:var(--lime);animation-duration:7s;animation-delay:-2s}
+.b4{width:52%;height:46%;left:4%;bottom:0;background:#2b7bff;animation-duration:13s;animation-delay:-7s}
+@keyframes morph{
+33%{border-radius:70% 30% 46% 54%/30% 62% 38% 70%;transform:translate(14%,10%) rotate(40deg) scale(1.12)}
+66%{border-radius:30% 70% 70% 30%/58% 30% 70% 42%;transform:translate(-4%,18%) rotate(95deg) scale(.9)}
+100%{border-radius:55% 45% 33% 67%/65% 55% 45% 35%;transform:translate(18%,-8%) rotate(150deg) scale(1.05)}}
+.card{position:absolute;left:11%;right:11%;top:50%;translate:0 -50%;aspect-ratio:1.45;border-radius:24px;padding:7%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);box-shadow:0 30px 60px rgba(0,0,0,.35);transition:transform .2s}
+.card .top{display:flex;justify-content:space-between;align-items:center;font:700 clamp(1.6rem,4vw,2.6rem) var(--display)}
+.chip{width:2.8rem;height:2rem;border-radius:7px;border:1px solid rgba(255,255,255,.6);background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(255,255,255,.35) 9px 10px)}
+.card code{font:500 clamp(.8rem,1.9vw,1.05rem) ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.card small{display:block;opacity:.85}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.two>*{min-width:0}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:1.6rem}
+.glass p{color:var(--mute);margin:.6rem 0 0}
+ul.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0 0}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:.2rem .85rem;font-size:.92rem}
+.feature{position:relative;overflow:hidden;background:linear-gradient(135deg,#3b1db5,#17171c 70%);border:1px solid var(--line);border-radius:26px;padding:clamp(1.4rem,4vw,2.6rem);display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:1.2rem}
+.feature>*{min-width:0}
+.feature p{color:#d6d2ea}
+pre{margin:0;background:rgba(13,6,40,.7);border-radius:16px;padding:1.2rem;overflow-x:auto;font:.86rem/1.9 ui-monospace,Consolas,monospace;border:1px solid var(--line)}
+pre em{font-style:normal;color:var(--lime)}pre i{font-style:normal;color:var(--pink)}
+.proj{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.proj a{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;transition:transform .3s,border-color .3s}
+.proj a:hover{transform:translateY(-6px);border-color:var(--c)}
+.proj h3{font-size:1.15rem}.proj span{color:var(--c);font-weight:700}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.row span{overflow-wrap:anywhere;min-width:0}
+.row button,.row a{border:1px solid var(--line);background:var(--glass);color:var(--fg);border-radius:99px;padding:.3rem 1rem;font:500 .9rem var(--body);cursor:pointer}
+footer{color:var(--mute);border-top:1px solid var(--line);padding-block:1.5rem 5rem}
+.wa{position:fixed;z-index:30;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#07240f;font-weight:700;padding:.75rem 1.2rem;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#noise{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.05;z-index:40}
+@media(max-width:860px){.hero,.two,.feature{grid-template-columns:1fr}.proj{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.proj{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+
+/* reference styling */
+h1,h2{text-transform:uppercase;letter-spacing:-.04em;font-weight:700}
+h1{font-size:clamp(2.5rem,6.6vw,5.4rem);line-height:.95}
+h1 .w:nth-child(3)>span{color:var(--fg)}
+.l{display:inline-block;animation:up 1.4s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes up{from{transform:translateY(105%);opacity:0}}
+h1 .w>span{animation:none}
+nav a,.btn,.logo{text-transform:uppercase;letter-spacing:.1em}
+nav a{font-size:.85rem;font-weight:700}
+.glow{position:fixed;z-index:-1;border-radius:50%;pointer-events:none;width:90vmax;height:90vmax;right:-45vmax;bottom:-55vmax;background:radial-gradient(closest-side,var(--violet),transparent);opacity:.9}
+.glow.p{width:70vmax;height:70vmax;right:-5vmax;bottom:-52vmax;background:radial-gradient(closest-side,var(--pink),transparent);opacity:.65}
+body{background:var(--bg);isolation:isolate}
+.title{position:relative;padding-top:2.2rem}
+.star{position:absolute;top:0;left:-4px;width:3.2rem;fill:var(--lime);animation:pop 1.2s .5s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes pop{from{transform:scale(0) rotate(-180deg)}}
+.btn,.btn.ghost{border-radius:0;padding:0;gap:0;background:none;color:var(--pink);border:1px solid var(--fg);font-size:.9rem;align-items:stretch;animation:open 1s .7s cubic-bezier(.7,0,.2,1) backwards}
+@keyframes open{from{clip-path:inset(0 100% 0 0)}}
+.btn span{padding:1rem 1.6rem;display:flex;align-items:center}
+.btn b{border-radius:0;width:4.2rem;height:auto;min-height:3.4rem;background:var(--fg);color:var(--bg);font-size:1.3rem}
+.btn:hover b{transform:none}.btn b::before{content:"→";transition:transform .3s}.btn:hover b::before{transform:translateX(6px)}
+.btn.ghost{color:var(--fg)}
+.stage{background:none;border-radius:0;overflow:visible;isolation:auto}
+.blobs{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+.blob{filter:blur(8px)}
+.b1{left:8%;top:6%}.b2{right:4%;bottom:6%}.b3{right:14%;top:12%}.b4{left:14%;bottom:8%}
+.card{rotate:-9deg;left:8%;right:8%;aspect-ratio:1.58;border:2px solid rgba(238,237,242,.34);border-top-color:rgba(238,237,242,.18);background:linear-gradient(144deg,rgba(238,237,242,.3),rgba(255,255,255,0) 43%);overflow:hidden}
+.card::before{content:"";position:absolute;width:150%;aspect-ratio:1;left:-70%;top:-110%;border-radius:50%;background:radial-gradient(closest-side,rgba(28,19,65,.85),transparent);pointer-events:none}
+.card>div{position:relative}
+.card code{text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.bar{float:right;width:3rem;height:1.6rem;background:repeating-linear-gradient(90deg,var(--fg) 0 3px,transparent 3px 7px,var(--fg) 7px 8px,transparent 8px 11px);opacity:.65}
+.glass{border-radius:2em;border:2px solid rgba(238,237,242,.16);border-bottom-color:rgba(238,237,242,.32);background:linear-gradient(144deg,rgba(238,237,242,.16),rgba(255,255,255,.04) 45%);backdrop-filter:blur(2em);-webkit-backdrop-filter:blur(2em)}
+.light{background:#eeedf2;color:#0d0628}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.cell{min-width:0;border:1.2px solid #1c1c1c;padding:2.4rem 1.4rem;text-align:center}
+.cell h3{font-size:1.3rem}
+.cell ul.tags{justify-content:center}
+.cell .tags li{border:1.2px solid #1c1c1c;font-weight:500}
+.pill{display:block;width:8rem;height:3.6rem;margin:1.4rem auto;border-radius:99px;padding:.35rem;border:1.2px solid #1c1c1c;background:#1c1c1c}
+.pill i{display:block;width:4rem;height:100%;border-radius:99px;background:var(--lime);animation:slide 3s ease-in-out infinite alternate}
+@keyframes slide{0%,30%{transform:none}70%,100%{transform:translateX(3.1rem)}}
+.cell:nth-child(2) .pill{background:var(--pink)}.cell:nth-child(2) .pill i{background:#1c1c1c;animation-delay:-2s}
+.cell:nth-child(3) .pill{background:var(--violet)}.cell:nth-child(3) .pill i{background:#eeedf2;animation-delay:-4s}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+.api{margin-bottom:1.2rem}.api .two{margin-top:1.2rem}
+#eps{display:grid;gap:.4rem;align-content:start}
+#eps button{display:flex;gap:.8rem;text-align:left;background:transparent;color:var(--fg);border:1px solid var(--line);padding:.45rem .8rem;font:500 .85rem ui-monospace,Consolas,monospace;cursor:pointer;overflow-wrap:anywhere}
+#eps button b{width:3.6rem;flex:none;color:var(--lime)}
+#eps button[aria-pressed=true]{background:var(--violet);border-color:var(--violet)}
+#out{white-space:pre-wrap}
+.orb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;-webkit-mask-image:radial-gradient(closest-side,#000 94%,transparent);mask-image:radial-gradient(closest-side,#000 94%,transparent)}
+.card{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+</style>
+
+</head>
+<body>
+<div class="glow"></div><div class="glow p"></div>
+<header><div class="wrap">
+<a class="logo" href="#home">Mubarak<i>.</i></a>
+<nav>
+<a href="#about" data-c="#f88cd4">About</a>
+<a href="#backend" data-c="#def141">Backend</a>
+<a href="#projects" data-c="#5c31ff">Projects</a>
+<a href="#skills" data-c="#def141">Skills</a>
+<a href="#education" data-c="#f88cd4">Education</a>
+<a href="#contact" data-c="#def141">Contact</a>
+<div id="ink"></div>
+</nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero" id="home">
+<div class="title">
+<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0Q56 44 100 50Q56 56 50 100Q44 56 0 50Q44 44 50 0Z"/></svg>
+<h1><span class="w"><span>Software</span></span><span class="w"><span>Developer</span></span><span class="w"><span>Backend &amp; Web</span></span></h1>
+<p><span class="name">Mubarak Ali Khalid</span>, based in Khartoum. I build REST APIs with ASP.NET Core, model data with Entity Framework Core and SQL Server, and secure access with JWT.</p>
+<div class="actions">
+<a class="btn" href="#projects"><span>See my work</span><b></b></a>
+<a class="btn ghost" href="https://github.com/Mobark-Ali" target="_blank" rel="noopener"><span>GitHub</span></a>
+</div>
+</div>
+<div class="stage" id="stage">
+<video class="orb" id="orb" src="assets/hero.mp4" poster="assets/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+<div class="card" id="card">
+<div class="top"><span>MA</span><span class="chip"></span></div>
+<div><span class="bar"></span><code>GET /dev/mubarak</code><small>ASP.NET Core · EF Core · SQL Server</small></div>
+</div>
+</div>
+</div>
+
+<section id="about">
+<h2>About me</h2>
+<div class="glass"><h3>Backend first</h3><p>I design relational data models and build APIs on top of them, with authentication, validation and tests. I care about clear API design and code that others can maintain. I also write the front end when a project needs one.</p></div>
+</section>
+
+<section id="backend">
+<h2>What I build on the backend</h2>
+<div class="two">
+<div class="glass"><h3>REST APIs</h3><p>ASP.NET Core 8 controllers with DTOs, meaningful status codes and Swagger documentation.</p></div>
+<div class="glass"><h3>Data</h3><p>EF Core code-first models and migrations on SQL Server, with relationships and unique indexes.</p></div>
+<div class="glass"><h3>Security</h3><p>JWT authentication, BCrypt password hashing and role-based authorization.</p></div>
+<div class="glass"><h3>Quality</h3><p>FluentValidation for incoming requests and xUnit tests for controller logic.</p></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="feature">
+<div>
+<h3 style="font-size:1.9rem">Book Library API</h3>
+<p>A REST API built with ASP.NET Core 8, EF Core and SQL Server, with a JavaScript front end that consumes it. 2026.</p>
+<ul class="tags"><li>JWT auth</li><li>Role-based access</li><li>FluentValidation</li><li>Swagger</li><li>xUnit tests</li><li>Docker Compose</li></ul>
+<div class="actions"><a class="btn" href="https://github.com/Mobark-Ali/book-library-api" target="_blank" rel="noopener"><span>View the code</span><b></b></a></div>
+</div>
+<pre aria-label="How a request flows through the API"><i>request</i>
+  └─ <em>JWT</em> authentication
+      └─ <em>role</em> authorization
+          └─ <em>FluentValidation</em>
+              └─ <em>EF Core</em>
+                  └─ <i>SQL Server</i></pre>
+</div>
+<div class="glass api">
+<h3>API explorer</h3>
+<p>The Book Library API endpoints. Select one to see how it behaves.</p>
+<div class="two">
+<div id="eps"></div>
+<pre id="out" aria-live="polite"></pre>
+</div>
+</div>
+<h3 style="margin:2.4rem 0 1rem">Front-end practice</h3>
+<div class="proj">
+<a class="glass" style="--c:var(--pink)" href="https://mobark-ali.github.io/Portfolio/dist/index.html" target="_blank" rel="noopener"><h3>Personal portfolio No.1</h3><span>2021 ↗</span></a>
+<a class="glass" style="--c:var(--lime)" href="https://mobark-ali.github.io/Leon-template/" target="_blank" rel="noopener"><h3>Leon portfolio template</h3><span>2022 ↗</span></a>
+<a class="glass" style="--c:#9d7bff" href="https://mobark-ali.github.io/Kasper-template/" target="_blank" rel="noopener"><h3>Kasper portfolio template</h3><span>2022 ↗</span></a>
+<a class="glass" style="--c:var(--pink)" href="https://mobark-ali.github.io/Mobarak-template/" target="_blank" rel="noopener"><h3>Personal portfolio No.2</h3><span>2022 ↗</span></a>
+</div>
+</section>
+
+</main>
+<section id="skills" class="light"><div class="wrap">
+<h2>Skills</h2>
+<div class="grid"><div class="cell"><h3>APIs and security</h3><div class="pill" aria-hidden="true"><i></i></div><ul class="tags"><li>ASP.NET Core</li><li>REST APIs</li><li>JWT authentication</li><li>Role-based authorization</li><li>FluentValidation</li><li>PHP</li></ul></div><div class="cell"><h3>Data</h3><div class="pill" aria-hidden="true"><i></i></div><ul class="tags"><li>SQL Server</li><li>Entity Framework Core</li><li>EF migrations</li><li>Relational modelling</li><li>SQLite</li></ul></div><div class="cell"><h3>Tools and front end</h3><div class="pill" aria-hidden="true"><i></i></div><ul class="tags"><li>Git and GitHub</li><li>Swagger</li><li>xUnit</li><li>JavaScript</li><li>HTML5</li><li>CSS and Sass</li></ul></div>
+</div>
+</div></section>
+<main class="wrap">
+<section id="education">
+<h2>Education and languages</h2>
+<div class="two">
+<div class="glass"><h3>BSc Computer Science</h3><p>University of Science and Technology, Khartoum<br>11/2019 to 01/2026<br>GPA 3.54 / 4.0, graded Excellent</p></div>
+<div class="glass"><h3>Languages</h3><ul class="tags"><li>Arabic</li><li>English</li></ul></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Let's work together</h2>
+<div class="row"><span>m.mobarakalikhalid@gmail.com</span><div><button data-copy="m.mobarakalikhalid@gmail.com">Copy</button> <a href="mailto:m.mobarakalikhalid@gmail.com">Email</a></div></div>
+<div class="row"><span>+249 116 565 218</span><div><button data-copy="+249116565218">Copy</button> <a href="https://wa.me/249116565218" target="_blank" rel="noopener">WhatsApp</a></div></div>
+<div class="row"><span>github.com/Mobark-Ali</span><a href="https://github.com/Mobark-Ali" target="_blank" rel="noopener">Open</a></div>
+</section>
+</main>
+<footer class="wrap">© 2026 Mubarak Ali Khalid Ali</footer>
+<a class="wa" href="https://wa.me/249116565218" target="_blank" rel="noopener">WhatsApp</a>
+<canvas id="noise" aria-hidden="true"></canvas>
+
+<script>
+let k=0;document.querySelectorAll('h1 .w>span').forEach(el=>{const t=el.textContent;el.setAttribute('aria-label',t);el.innerHTML=t.split(' ').map(w=>'<span style="white-space:nowrap">'+[...w].map(ch=>`<span class="l" aria-hidden="true" style="animation-delay:${.3+.04*k++}s">${ch}</span>`).join('')+'</span>').join(' ')});
+const api=[
+['GET','/api/books','Public','None','200 list of books'],
+['GET','/api/books/{id}','Public','id is an integer','200 book, 404 not found'],
+['POST','/api/books','Signed in','Title required (max 200), ISBN max 20, year 1000 to now, author must exist','201 created, 400 invalid'],
+['PUT','/api/books/{id}','Signed in','id is an integer','204 updated, 404 not found'],
+['DELETE','/api/books/{id}','Admin role','id is an integer','204 deleted, 404 not found'],
+['GET','/api/authors','Public','None','200 authors with book counts'],
+['POST','/api/authors','Signed in','Name required (max 100), country max 100','201 created, 400 invalid'],
+['POST','/api/auth/register','Public','Username 3 to 50, password at least 6','200 JWT, 400 invalid or taken'],
+['POST','/api/auth/login','Public','Username and password','200 JWT, 401 wrong credentials']];
+const eps=document.getElementById('eps'),out=document.getElementById('out');
+api.forEach(([m,p,who,rules,res],i)=>{const b=document.createElement('button');b.innerHTML=`<b>${m}</b>${p}`;
+b.onclick=()=>{eps.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));out.textContent=`${m} ${p}\n\nAccess:     ${who}\nValidation: ${rules}\nResponses:  ${res}`};
+eps.append(b);if(i===2)b.onclick()});
+const ink=document.getElementById('ink'),links=[...document.querySelectorAll('nav a')];
+let active=null;
+function line(a){if(!a){ink.style.width='0';return}ink.style.width=a.offsetWidth+'px';ink.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop+a.offsetHeight-ink.parentNode.offsetHeight}px)`;ink.style.background=a.dataset.c}
+links.forEach(a=>{a.onmouseenter=()=>line(a);a.onmouseleave=()=>line(active)});
+function spy(){active=null;links.forEach(a=>{if(document.querySelector(a.getAttribute('href')).getBoundingClientRect().top<innerHeight*.4)active=a});line(active)}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);
+
+const orb=document.getElementById('orb');orb.muted=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){orb.removeAttribute('autoplay');orb.pause()}else orb.play().catch(()=>{});
+const stage=document.getElementById('stage'),card=document.getElementById('card');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+stage.onpointermove=e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(800px) rotateY(${x*16}deg) rotateX(${-y*16}deg)`};
+stage.onpointerleave=()=>card.style.transform=''}
+
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent='Copied').catch(()=>getSelection().selectAllChildren(b.closest('.row').firstChild)));
+
+const c=document.getElementById('noise'),g=c.getContext('2d');
+c.width=c.height=220;const d=g.createImageData(220,220),p=new Uint32Array(d.data.buffer);
+for(let i=0;i<p.length;i++)if(Math.random()<.1)p[i]=0xffffffff;
+g.putImageData(d,0,0);const url=c.toDataURL();
+const n=document.createElement('div');n.style.cssText='position:fixed;inset:0;pointer-events:none;opacity:.04;z-index:40;background:url('+url+')';c.replaceWith(n);
+</script>
+</body>
+</html>
